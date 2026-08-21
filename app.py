@@ -119,12 +119,12 @@ if not os.environ.get(_SCHEDULER_STARTED_FLAG):
     _seed_database_if_missing()
     # Run DB migrations
     try:
-        import migrate_v11_user_phone_otp as _mig11
+        import migrations.migrate_v11_user_phone_otp as _mig11
         _mig11.run()
     except Exception as _e:
         print(f"[Startup] Migration v11 error: {_e}", flush=True)
     try:
-        import migrate_v12_user_email as _mig12
+        import migrations.migrate_v12_user_email as _mig12
         _mig12.run()
     except Exception as _e:
         print(f"[Startup] Migration v12 error: {_e}", flush=True)
