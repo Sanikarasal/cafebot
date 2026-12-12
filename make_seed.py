@@ -9,6 +9,7 @@ scripts = [root / "scripts" / "init_db.py"] + [next((root / "migrations").glob(f
 for s in scripts:
     subprocess.run([sys.executable, "-X", "utf8", str(s)], cwd=tmp, check=True)
 
+subprocess.run([sys.executable, "-X", "utf8", str(root / "scripts" / "seed_demo_data.py")], cwd=tmp, check=True)
 db = sqlite3.connect(tmp / "cafebot.db")
 for user in ("admin", "staff"):
     pw = getpass.getpass(f"New password for {user}: ")
